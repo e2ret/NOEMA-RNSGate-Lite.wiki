@@ -1,5 +1,7 @@
 # Network — Сеть и диагностика
 
+<img width="800" src="https://github.com/user-attachments/assets/23328f9a-3564-40e2-b09a-83037b19a43c" />
+
 Вкладка **NETWORK** содержит инструменты для управления публичными узлами Reticulum и диагностики соединений.
 
 ## Public Nodes
