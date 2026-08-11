@@ -1,18 +1,6 @@
 <html><head></head><body><h1>NOEMA RNSGate Lite — Документация</h1>
 <p><img src="https://img3.teletype.in/files/6e/97/6e97ea8b-5179-4012-a61a-136689de9c1c.png" alt="NOEMA RNSGate Lite"></p>
 <p>NOEMA RNSGate Lite — компактный шлюз, объединяющий децентрализованные технологии связи в одном устройстве с удобным веб-интерфейсом управления.</p>
-<h2>Возможности</h2>
-<ul>
-<li>Reticulum Mesh (TCP/IP + LoRa)</li>
-<li>LXMF Bridge → MQTT (приём команд из Reticulum → Home Assistant)</li>
-<li>Анонимная сеть I2P</li>
-<li>Nomadnet Node + редактор страниц</li>
-<li>rBrowser — встроенный Nomadnet браузер</li>
-<li>Встроенный P2P чат (LXMF) с уведомлениями и вложениями</li>
-<li>Telegram уведомления при входящих сообщениях</li>
-<li>Обновление из GitHub в один клик прямо из дашборда</li>
-<li>Веб-дашборд с мониторингом и управлением без SSH</li>
-</ul>
 <h2>Навигация</h2>
 
 Страница | Описание
@@ -56,18 +44,6 @@
 ![NOEMA RNSGate Lite](https://img3.teletype.in/files/6e/97/6e97ea8b-5179-4012-a61a-136689de9c1c.png)
 
 NOEMA RNSGate Lite — компактный шлюз, объединяющий децентрализованные технологии связи в одном устройстве с удобным веб-интерфейсом управления.
-
-## Возможности
-
-- Reticulum Mesh (TCP/IP + LoRa)
-- LXMF Bridge → MQTT (приём команд из Reticulum → Home Assistant)
-- Анонимная сеть I2P
-- Nomadnet Node + редактор страниц
-- rBrowser — встроенный Nomadnet браузер
-- Встроенный P2P чат (LXMF) с уведомлениями и вложениями
-- Telegram уведомления при входящих сообщениях
-- Обновление из GitHub в один клик прямо из дашборда
-- Веб-дашборд с мониторингом и управлением без SSH
 
 ## Навигация
 
