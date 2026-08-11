@@ -5,7 +5,7 @@
 **Дашборд**
 - [[Services|⚙ Services]]
 - [[Configs|🔧 Configs]]
-- [[Addresses|@ Addresses]]
+- [[Addresses|@Addresses]]
 - [[Monitor|📊 Monitor]]
 - [[RNode|📡 RNode]]
 - [[Network|🌐 Network]]
