@@ -1,0 +1,51 @@
+# Logs — Журналы сервисов
+
+Вкладка **LOGS** отображает журналы системных сервисов без необходимости SSH.
+
+## Управление
+
+| Элемент | Описание |
+|---------|----------|
+| Выбор сервиса | noema_lxmf_bridge, rnsd, nomadnet, dashboard, rbrowser |
+| **↻ Refresh** | Ручное обновление журнала |
+| **Auto** | Автообновление каждые 3 секунды |
+| **Clear view** | Очистить отображение (журнал на диске не удаляется) |
+
+## Что смотреть
+
+### noema_lxmf_bridge
+
+Логи MQTT-моста: подключение к брокеру, входящие/исходящие сообщения, ошибки.
+
+Признаки нормальной работы:
+```
+Connected to MQTT broker
+LXMF message received from ...
+Published to MQTT topic message/lxmf/receive
+```
+
+### rnsd
+
+Логи демона Reticulum: активность интерфейсов, маршруты, анонсы.
+
+### i2pd
+
+Логи I2P демона: туннели, количество peers, ошибки подключения.
+
+### dashboard
+
+Логи Flask-приложения дашборда: HTTP запросы, ошибки API.
+
+## Аналог через SSH
+
+Если дашборд недоступен:
+
+```bash
+journalctl -u noema_lxmf_bridge -n 100 --no-pager
+journalctl -u rnsd -n 100 --no-pager
+journalctl -u i2pd -n 50 --no-pager
+```
+
+## Очистка дискового пространства
+
+Если диск заполнен логами — используйте **System → Quick Commands → CLEAN LOGS**. Это ограничивает размер journald, очищает логи i2pd и syslog.
