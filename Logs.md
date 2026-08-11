@@ -1,5 +1,7 @@
 # Logs — Журналы сервисов
 
+<img width="800" src="https://github.com/user-attachments/assets/c38b4825-0cf9-4c61-9f85-0de68e673df0" />
+
 Вкладка **LOGS** отображает журналы системных сервисов без необходимости SSH.
 
 ## Управление
