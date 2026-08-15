@@ -1,6 +1,6 @@
 **NOEMA RNSGate Lite**
 
-- [[Home]]
+- [[Главная]]
 
 **Дашборд**
 - [[Services]]
