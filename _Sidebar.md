@@ -8,7 +8,6 @@
 - [[Addresses]]
 - [[Monitor]]
 - [[RNode]]
-- [[Network]]
 - [[I2P]]
 - [[Nomadnet]]
 - [[Chat]]
