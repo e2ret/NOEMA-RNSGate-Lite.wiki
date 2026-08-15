@@ -1,7 +1,5 @@
 # Addresses — Адреса шлюза
 
-<img width="800" src="https://github.com/user-attachments/assets/1c302ad4-851c-4c12-893e-390244333ceb" />
-
 Вкладка **ADDRESSES** — все адреса шлюза в одном месте с кнопками копирования.
 
 ## Адреса
