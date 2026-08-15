@@ -1,7 +1,5 @@
 # Configs — Редактор конфигурационных файлов
 
-<img width="800" src="https://github.com/user-attachments/assets/ad4e66ed-d08a-4c46-82d7-04c45c82a24b" />
-
 Вкладка **CONFIGS** позволяет редактировать все конфигурационные файлы шлюза прямо в браузере, без SSH.
 
 ## Режим TEXT
