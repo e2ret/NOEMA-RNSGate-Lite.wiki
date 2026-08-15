@@ -1,5 +1,8 @@
 # Monitor — Мониторинг
 
+<img width="800" alt="04" src="https://github.com/user-attachments/assets/f2012e16-6a2e-4198-9c8e-05f181b173d0" />
+
+
 Вкладка **MONITOR** отображает входящие и исходящие LXMF сообщения и состояние сетевых интерфейсов Reticulum в реальном времени.
 
 ## LXMF Messages
