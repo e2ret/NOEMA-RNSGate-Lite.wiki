@@ -1,7 +1,5 @@
 # Chat — Встроенный P2P чат
 
-<img width="800" src="https://github.com/user-attachments/assets/bc5e95b1-95b7-46e7-944f-504f625c86df" />
-
 Вкладка **CHAT** — прямой LXMF-чат шлюза. Позволяет вести переписку с любым LXMF-клиентом (Sideband, CrossTalk, MeshChat) прямо из дашборда.
 
 ## Ваш адрес
