@@ -1,4 +1,7 @@
-<html><head></head><body><h1>System — Система и обслуживание</h1>
+#System — Система и обслуживание
+
+<img width="800" alt="System" src="https://github.com/user-attachments/assets/bdcf9b92-9e19-4f5f-917c-0783d025ef58" />
+
 
 <p>Вкладка <strong>SYSTEM</strong> содержит инструменты обслуживания, обновления компонентов и управления резервными копиями.</p>
 <h2>Versions — Версии компонентов</h2>
