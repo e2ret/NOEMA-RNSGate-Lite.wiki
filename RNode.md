@@ -1,7 +1,5 @@
 # RNode — LoRa интерфейс
 
-<img width="800" src="https://github.com/user-attachments/assets/e5d21da5-d91d-4b66-b839-e652bd183686" />
-
 Вкладка **RNODE** отображает телеметрию подключённого LoRa-устройства (RNode) и позволяет настроить параметры радиоканала.
 
 ## Телеметрия
