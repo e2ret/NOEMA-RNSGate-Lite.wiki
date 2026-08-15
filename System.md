@@ -1,4 +1,4 @@
-#System — Система и обслуживание
+# System — Система и обслуживание
 
 <img width="800" alt="System" src="https://github.com/user-attachments/assets/bdcf9b92-9e19-4f5f-917c-0783d025ef58" />
 
