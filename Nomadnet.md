@@ -1,7 +1,5 @@
 # Nomadnet — Страницы и скрипты
 
-<img width="800" src="https://github.com/user-attachments/assets/f2cf3434-2f3b-43d4-bb63-ba00bf47d908" />
-
 Nomadnet — децентрализованная информационная сеть поверх Reticulum. Аналог веба без серверов и DNS. Страницы пишутся в формате **Micron** и адресуются по хэшу узла:
 
 ```
