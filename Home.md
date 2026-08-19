@@ -1,42 +1,4 @@
-<html><head></head><body><p><a href="https://claude.ai/chat/8b4598e7-1d93-4130-9f83-42e4d5abc5c3#%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9">🇷🇺 Русский</a> | <a href="https://claude.ai/chat/8b4598e7-1d93-4130-9f83-42e4d5abc5c3#english">🇬🇧 English</a></p>
-<hr>
-<h2>Русский</h2>
-<h1>NOEMA RNSGate Lite — Документация</h1>
-<p><img src="https://img3.teletype.in/files/6e/97/6e97ea8b-5179-4012-a61a-136689de9c1c.png" alt="NOEMA RNSGate Lite"></p>
-<p>NOEMA RNSGate Lite — компактный шлюз, объединяющий децентрализованные технологии связи в одном устройстве с удобным веб-интерфейсом управления.</p>
-<h3>Навигация</h3>
-
-Страница | Описание
--- | --
-[[Services]] | Управление сервисами
-[[Configs]] | Редактор конфигурационных файлов
-[[Addresses]] | Все адреса шлюза
-[[Monitor]] | Мониторинг LXMF и интерфейсов
-[[RNode]] | Телеметрия LoRa
-[[I2P]] | Анонимная сеть
-[[Nomadnet]] | Страницы и скрипты
-[[Chat]] | Встроенный P2P чат
-[[Logs]] | Журналы сервисов
-[[System]] | Резервное копирование, обновления, сброс
-
-
-<h3>Home Assistant integration</h3>
-<p>A separate integration with a Lovelace card is available for monitoring the gateway directly from Home Assistant:</p>
-<p><strong><a href="https://github.com/e2ret/NOEMA-RNSGate-HA">→ NOEMA RNSGate HA Integration</a></strong></p>
-<p>What the integration provides:</p>
-<ul>
-<li>CPU, RAM, disk, and temperature metrics in HA</li>
-<li>Status of all gateway services</li>
-<li>Service restart buttons</li>
-<li>LXMF Bridge, I2P, and Nomadnet addresses as sensors</li>
-<li>Automatic Lovelace card</li>
-</ul>
-<h3>Important</h3>
-<blockquote>
-<p>⚠️ This device is intended for technically capable users. Basic knowledge is required: Linux, TCP/IP, MQTT, general system administration. The project is distributed as-is, with no guarantee of functionality.</p>
-</blockquote>
-<h3>Discussion</h3>
-<p><a href="https://t.me/reticulum_belgorod/70">→ Telegram channel</a></p></body></html>[[🇷🇺 Русский](https://claude.ai/chat/8b4598e7-1d93-4130-9f83-42e4d5abc5c3#%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)](#русский) | [[🇬🇧 English](https://claude.ai/chat/8b4598e7-1d93-4130-9f83-42e4d5abc5c3#english)](#english)
+[🇷🇺 Русский](#русский) | [🇬🇧 English](#english)
 
 ---
 
@@ -67,7 +29,7 @@ NOEMA RNSGate Lite — компактный шлюз, объединяющий �
 
 Для мониторинга шлюза прямо из Home Assistant доступна отдельная интеграция с Lovelace карточкой:
 
-**[[→ NOEMA RNSGate HA Integration](https://github.com/e2ret/NOEMA-RNSGate-HA)](https://github.com/e2ret/NOEMA-RNSGate-HA)**
+**[→ NOEMA RNSGate HA Integration](https://github.com/e2ret/NOEMA-RNSGate-HA)**
 
 Что даёт интеграция:
 
@@ -83,7 +45,7 @@ NOEMA RNSGate Lite — компактный шлюз, объединяющий �
 
 ### Обсуждение
 
-[[→ Telegram канал](https://t.me/reticulum_belgorod/70)](https://t.me/reticulum_belgorod/70)
+[→ Telegram канал](https://t.me/reticulum_belgorod/70)
 
 ---
 
@@ -114,7 +76,7 @@ NOEMA RNSGate Lite is a compact gateway that combines decentralized communicatio
 
 A separate integration with a Lovelace card is available for monitoring the gateway directly from Home Assistant:
 
-**[[→ NOEMA RNSGate HA Integration](https://github.com/e2ret/NOEMA-RNSGate-HA)](https://github.com/e2ret/NOEMA-RNSGate-HA)**
+**[→ NOEMA RNSGate HA Integration](https://github.com/e2ret/NOEMA-RNSGate-HA)**
 
 What the integration provides:
 
@@ -130,4 +92,4 @@ What the integration provides:
 
 ### Discussion
 
-[[→ Telegram channel](https://t.me/reticulum_belgorod/70)](https://t.me/reticulum_belgorod/70)
+[→ Telegram channel](https://t.me/reticulum_belgorod/70)
