@@ -80,8 +80,6 @@ password = yourpassword  # пароль
 
 # Configs — Configuration file editor
 
-<img width="800" alt="Configs" src="https://github.com/user-attachments/assets/d840750a-3deb-4b75-ba79-a1f92130bbdf" />
-
 The **CONFIGS** tab lets you edit all the gateway's configuration files right in the browser, no SSH required.
 
 ### TEXT mode
