@@ -68,8 +68,6 @@ I2P (Invisible Internet Project) — анонимная оверлейная с�
 
 # I2P — Anonymous network
 
-<img width="800" alt="I2P" src="https://github.com/user-attachments/assets/e9701d7b-dc52-489f-a688-d88060b757de" />
-
 I2P (Invisible Internet Project) is an anonymous overlay network. Traffic passes through several encrypted layers and intermediate nodes, hiding both the source and the destination.
 
 In NOEMA RNSGate Lite, I2P is used to **connect two gateways without public IP addresses**. Each gateway gets an address like `xxxxxxxx.b32.i2p` — an anonymous identifier.
