@@ -233,8 +233,6 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 
 # System — System and Maintenance
 
-<img width="800" alt="System" src="https://github.com/user-attachments/assets/bdcf9b92-9e19-4f5f-917c-0783d025ef58" />
-
 The **SYSTEM** tab contains maintenance tools, component updates, access control, and backup management.
 
 The tab is split into two columns: left — actions and maintenance (Quick Commands, Maintenance, System), right — settings (Chat Settings, Access Control, Telegram, Backup & Restore, Versions).
