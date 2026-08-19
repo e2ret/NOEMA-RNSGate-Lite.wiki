@@ -53,8 +53,6 @@ NOEMA RNSGate Lite — компактный шлюз, объединяющий �
 
 # NOEMA RNSGate Lite — Documentation
 
-![NOEMA RNSGate Lite](https://img3.teletype.in/files/6e/97/6e97ea8b-5179-4012-a61a-136689de9c1c.png)
-
 NOEMA RNSGate Lite is a compact gateway that combines decentralized communication technologies in a single device with an easy-to-use web management interface.
 
 ### Navigation
