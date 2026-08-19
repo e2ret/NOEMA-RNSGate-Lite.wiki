@@ -103,8 +103,6 @@ rnodeconf /dev/ttyACM0 --wifi sta --ssid ИМЯ_СЕТИ --psk ПАРОЛЬ
 
 # RNode — LoRa interface
 
-<img width="800" alt="RNode" src="https://github.com/user-attachments/assets/3dfd34b0-9269-444d-a012-68f6ab6d204f" />
-
 The **RNODE** tab shows telemetry from the connected LoRa device (RNode) and lets you configure the radio channel parameters.
 
 ### Telemetry
