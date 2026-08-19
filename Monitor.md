@@ -56,8 +56,6 @@
 
 # Monitor
 
-<img width="800" alt="Monitor" src="https://github.com/user-attachments/assets/f2012e16-6a2e-4198-9c8e-05f181b173d0" />
-
 The **MONITOR** tab shows incoming and outgoing LXMF messages and the state of Reticulum network interfaces in real time.
 
 ### LXMF Messages
