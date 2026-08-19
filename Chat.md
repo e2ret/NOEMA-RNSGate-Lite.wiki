@@ -93,8 +93,6 @@
 
 # Chat — Built-in P2P chat
 
-<img width="800" alt="Chat" src="https://github.com/user-attachments/assets/50f542aa-9e79-4f35-a6a2-13ffe567ad43" />
-
 The **CHAT** tab is the gateway's direct LXMF chat. It lets you message any LXMF client (Sideband, CrossTalk, MeshChat) right from the dashboard.
 
 ### Your address
