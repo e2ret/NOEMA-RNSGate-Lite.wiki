@@ -51,8 +51,6 @@
 
 # Services — Service management
 
-<img width="800" alt="Services" src="https://github.com/user-attachments/assets/0121909c-914b-495b-ad66-a3a5c46f4ee5" />
-
 The **SERVICES** tab is the main control panel. It shows the state of all gateway services in real time.
 
 ### System metrics
