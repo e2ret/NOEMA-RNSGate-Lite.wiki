@@ -57,8 +57,6 @@
 
 # Addresses — Gateway Addresses
 
-<img width="800" alt="Addresses" src="https://github.com/user-attachments/assets/91ce3460-0d31-4058-8993-f233f092e309" />
-
 The **ADDRESSES** tab — all gateway addresses in one place with copy buttons.
 
 ### Addresses
