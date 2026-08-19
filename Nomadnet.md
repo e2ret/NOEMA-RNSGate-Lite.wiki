@@ -100,8 +100,6 @@ IRC-подобный чат, доступный всем пользовател�
 
 # Nomadnet — Pages and scripts
 
-<img width="800" alt="Nomadnet" src="https://github.com/user-attachments/assets/6e791483-7c96-4e8e-9c9f-22d07e6b8bb7" />
-
 Nomadnet is a decentralized information network built on top of Reticulum. Think of it as the web without servers or DNS. Pages are written in **Micron** markup and addressed by the node's hash:
 
 ```
