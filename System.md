@@ -1,12 +1,18 @@
+[🇷🇺 Русский](#русский) | [🇬🇧 English](#english)
+
+---
+
+## Русский
+
 # System — Система и обслуживание
 
 <img width="800" alt="System" src="https://github.com/user-attachments/assets/bdcf9b92-9e19-4f5f-917c-0783d025ef58" />
 
-<p>Вкладка <strong>SYSTEM</strong> содержит инструменты обслуживания, обновления компонентов, контроля доступа и управления резервными копиями.</p>
+Вкладка **SYSTEM** содержит инструменты обслуживания, обновления компонентов, контроля доступа и управления резервными копиями.
 
 Вкладка разделена на две колонки: слева — действия и обслуживание (Quick Commands, Maintenance, System), справа — настройки (Chat Settings, Access Control, Telegram, Backup & Restore, Versions).
 
-## Quick Commands — Быстрые команды
+### Quick Commands — Быстрые команды
 
 Выполнение команд без SSH:
 
@@ -21,7 +27,7 @@
 | **CLEAN LOGS** | Очистить системные логи |
 | **⬆ UPDATE NOEMA** | Обновить шлюз из GitHub и перезапустить сервисы |
 
-### Update NOEMA
+#### Update NOEMA
 
 Кнопка **⬆ UPDATE NOEMA** выполняет:
 1. `git fetch` + `git reset --hard origin/main` — приводит локальную копию точно к состоянию репозитория
@@ -32,7 +38,7 @@
 
 > ⚠️ Любые несохранённые локальные изменения на устройстве будут перезаписаны версией из репозитория.
 
-## Ручное обновление через SSH
+#### Ручное обновление через SSH
 
 Если версия дашборда старая и кнопка **⬆ Update NOEMA** ещё не появилась (или дашборд не открывается):
 
@@ -43,9 +49,7 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 
 Это то же самое, что делает кнопка Update NOEMA в дашборде — приводит локальную копию к актуальному состоянию репозитория и перезапускает основные сервисы.
 
-> ⚠️ Любые несохранённые локальные изменения на устройстве будут перезаписаны версией из репозитория.
-
-## Maintenance — Обслуживание
+### Maintenance — Обслуживание
 
 | Настройка | Описание |
 |-----------|----------|
@@ -58,7 +62,7 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 
 > ℹ️ Ночной restart и TCP watchdog решают разные задачи: первый освобождает память от разросшейся таблицы маршрутов по расписанию, второй — реагирует на реальный обрыв соединения по факту. Рекомендуется включить оба.
 
-## System — Управление устройством
+### System — Управление устройством
 
 | Действие | Описание |
 |----------|----------|
@@ -66,7 +70,7 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 | **Reboot Device** | Перезагрузить устройство целиком |
 | **Reset All Identity** | Сбросить все криптографические ключи |
 
-### Reset All Identity
+#### Reset All Identity
 
 Удаляет все идентификаторы шлюза. Используйте перед продажей или передачей устройства.
 
@@ -84,7 +88,9 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 
 > ⚠️ **Необратимо.** После сброса устройство получит новые адреса. Сделайте Backup заранее.
 
-## Chat Settings — Настройки чата
+> ℹ️ Начиная с v1.4.5, Reset All Identity корректно сбрасывает **все** адреса, включая LXMF Bridge (ранее был баг: identity моста хранится в `lxmf-tools/lxmfy_data`/`lxmfy_config`, а не по старому пути, из-за чего адрес Bridge не менялся). Обновите дашборд до актуальной версии.
+
+### Chat Settings — Настройки чата
 
 | Настройка | Описание |
 |-----------|----------|
@@ -98,11 +104,11 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 - **Clean files now** — удалить файлы сверх лимита
 - **Clear all history** — очистить всю историю чатов и файлы
 
-## Access Control — Контроль доступа
+### Access Control — Контроль доступа
 
 Защита от нежелательных сообщений на адреса шлюза. Два независимых whitelist'а — для LXMF Bridge и для встроенного NOEMA Chat. Дополнительно оба тракта защищены от дублей сообщений.
 
-### Bridge Access Control
+#### Bridge Access Control
 
 Ограничивает кто может отправлять сообщения на адрес LXMF Bridge (тот, что пересылает в MQTT → Home Assistant).
 
@@ -117,7 +123,7 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 
 > ⚠️ Не добавляйте в whitelist адрес самого шлюза — он показан в заголовке дашборда и в логах bridge при старте (`[NOEMA] Address: ...`). Whitelist должен содержать адреса **отправителей** (ваш телефон, доверенные контакты), а не адрес получателя.
 
-### Chat Access Control
+#### Chat Access Control
 
 Тот же принцип, но для входящих сообщений в NOEMA Chat дашборда (не влияет на Bridge/MQTT).
 
@@ -128,62 +134,64 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 
 Сохраняется в `/etc/noema/bridge.cfg` (секция `[chat_access]`), применяется **сразу**, без перезапуска dashboard.
 
-### Дедупликация сообщений
+#### Дедупликация сообщений
 
 Работает автоматически, без отдельных настроек в дашборде. При наличии нескольких TCP-интерфейсов до одного и того же контакта (rmap.world, узлы-релеи и т.д.) LXMF-сообщение может доставиться несколько раз одновременно по разным маршрутам. И Bridge, и Chat запоминают уникальный идентификатор каждого сообщения на **1 час** и молча отбрасывают повторы — предотвращает двойное срабатывание автоматизаций Home Assistant и дублирование записей в истории чата.
 
-### Как узнать свой LXMF-адрес для добавления в whitelist
+#### Как узнать свой LXMF-адрес для добавления в whitelist
 
 - **CrossTalk**: Settings → LXMF Address (внизу списка чатов)
 - **Sideband**: значок identity в шапке приложения
 - **NomadNet**: команда `!i` в консоли, или в настройках identity
 
-## Telegram Notifications — Уведомления в Telegram
+### Telegram Notifications — Уведомления в Telegram
 
 Шлюз может отправлять уведомления в Telegram при получении входящих сообщений.
 
-### Настройка
+#### Настройка
 
 1. Создайте бота через [@BotFather](https://t.me/BotFather) → получите **Bot Token**
 2. Узнайте свой **Chat ID** через [@userinfobot](https://t.me/userinfobot)
 3. Введите токен и chat_id в поля → нажмите **Save**
 4. Нажмите **Test** — должно прийти тестовое сообщение
 
-### Источники уведомлений
+#### Источники уведомлений
 
 | Чекбокс | Описание |
 |---------|----------|
 | **LXMF Bridge messages** | Уведомления при сообщениях на адрес LXMF Bridge (бота) |
 | **Chat messages** | Уведомления при сообщениях в личный чат шлюза (NOEMA Chat) |
 
-## Backup & Restore — Резервное копирование
+### Backup & Restore — Резервное копирование
 
-### Что входит в Backup
+#### Что входит в Backup
 
 | Категория | Файлы |
 |-----------|-------|
 | **configs** | reticulum.cfg, noema_bridge.cfg (включая access/chat_access настройки), nomadnet.cfg, i2p tunnels |
-| **identity** | lxmf identity, reticulum identity, i2p router keys, tunnel keys, rns destinations, chat lxmf identity |
+| **identity** | LXMF Bridge identity (`lxmfy_data`/`lxmfy_config`), reticulum identity, i2p router keys, tunnel keys, rns destinations, chat lxmf identity |
 | **pages** | Все .mu файлы Nomadnet |
 | **scripts** | Все .py и .sh скрипты |
 | **data** | chat_history, chat_contacts, chat_files, monitored_nodes |
 
-### Создание backup
+#### Создание backup
 
 Нажмите **DOWNLOAD BACKUP** — скачается архив `noema_backup_YYYYMMDD_HHMMSS.zip`.
 
-### Восстановление из backup
+#### Восстановление из backup
 
 1. Нажмите **RESTORE FROM BACKUP**
 2. Выберите архив `.zip`
 3. Нажмите **UPLOAD**
 4. Перезагрузите устройство
 
-После восстановления все адреса шлюза, история чата, whitelist'ы, страницы и скрипты восстанавливаются в исходное состояние.
+После восстановления все адреса шлюза (включая LXMF Bridge), история чата, whitelist'ы, страницы и скрипты восстанавливаются в исходное состояние.
 
-> ✅ Backup сохраняет все криптографические ключи — после восстановления адреса шлюза остаются прежними.
+> ✅ Backup сохраняет все криптографические ключи, включая identity LXMF Bridge — после восстановления адреса шлюза остаются прежними.
 
-## Versions — Версии компонентов
+> ℹ️ Начиная с v1.4.5, Backup корректно сохраняет, а Restore корректно восстанавливает identity LXMF Bridge (ранее был баг: бэкап ссылался на несуществующий старый путь, из-за чего адрес Bridge не восстанавливался). Бэкапы, сделанные до этого фикса, не содержат identity моста — сделайте новый бэкап после обновления.
+
+### Versions — Версии компонентов
 
 Таблица установленных и актуальных версий:
 
@@ -199,7 +207,7 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 
 При наличии обновления — кнопка **UPDATE**. При отсутствии компонента — **INSTALL**. Обновление выполняется без SSH.
 
-## Устранение неполадок
+### Устранение неполадок
 
 | Проблема | Решение |
 |----------|---------|
@@ -216,3 +224,232 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 | Растёт использование памяти со временем | Включите Maintenance → ночной перезапуск rnsd, или `journalctl -u rnsd` для проверки таблицы маршрутов |
 | TCP-интерфейс завис после отключения интернета | Включите Maintenance → TCP watchdog; проверить вручную: `rnstatus`, лог: `/var/log/noema_tcp_watchdog.log` |
 | Настройки Access Control не отображаются в интерфейсе | Обновите страницу (Ctrl+Shift+R), это обычно кэш браузера от старой версии дашборда |
+| После Reset Identity адрес LXMF Bridge не изменился | Обновите дашборд до v1.4.5+ — известный баг был исправлен |
+| После Restore адрес LXMF Bridge не совпадает с бэкапом | Убедитесь что бэкап сделан на v1.4.5+; старые бэкапы не содержат identity моста |
+
+---
+
+## English
+
+# System — System and Maintenance
+
+<img width="800" alt="System" src="https://github.com/user-attachments/assets/bdcf9b92-9e19-4f5f-917c-0783d025ef58" />
+
+The **SYSTEM** tab contains maintenance tools, component updates, access control, and backup management.
+
+The tab is split into two columns: left — actions and maintenance (Quick Commands, Maintenance, System), right — settings (Chat Settings, Access Control, Telegram, Backup & Restore, Versions).
+
+### Quick Commands
+
+Run commands without SSH:
+
+| Command | Description |
+|---------|-------------|
+| **PORTS** | List connected USB devices (`lsusb`, `ls /dev/ttyUSB*`) |
+| **RNSTATUS** | Status of all Reticulum interfaces |
+| **RESTART RNSD** | Restart Reticulum |
+| **RESTART LXMF** | Restart LXMF Bridge |
+| **MEMORY** | RAM usage |
+| **UPTIME** | System uptime |
+| **CLEAN LOGS** | Clear system logs |
+| **⬆ UPDATE NOEMA** | Update the gateway from GitHub and restart services |
+
+#### Update NOEMA
+
+The **⬆ UPDATE NOEMA** button does:
+1. `git fetch` + `git reset --hard origin/main` — brings the local copy exactly in line with the repository
+2. Updates Python dependencies
+3. Restarts the dashboard, noema_lxmf_bridge, and rnsd services
+
+If an orange **⬆ UPDATE** badge appears in the dashboard header, a new version is available. Click it to trigger the update.
+
+> ⚠️ Any unsaved local changes on the device will be overwritten by the repository version.
+
+#### Manual update via SSH
+
+If the version is old and the **⬆ Update NOEMA** button isn't there yet (or the dashboard won't open):
+
+```bash
+cd /root/NOEMA-RNSGate-Lite && git fetch origin && git reset --hard origin/main
+systemctl restart dashboard noema_lxmf_bridge rnsd
+```
+
+This is exactly what the Update NOEMA button does in the dashboard — brings the local copy in line with the repository and restarts the core services.
+
+### Maintenance
+
+| Setting | Description |
+|---------|--------------|
+| **Restart rnsd every night at 04:00** | Automatic nightly Reticulum restart via cron — frees up accumulated memory (the routing table grows over time on active networks) |
+| **TCP watchdog** | Checks TCP interface status (`rnstatus`) every 5 minutes and automatically restarts `rnsd` if a dropped TCP interface is detected — useful on unstable internet or during power outages |
+
+Both toggles control the system cron directly. State is pulled from the real crontab every time you open the tab.
+
+**TCP watchdog** has a 10-minute cooldown between restarts — it won't restart-storm during a long outage, it just waits for the next check. Log: `/var/log/noema_tcp_watchdog.log`.
+
+> ℹ️ The nightly restart and the TCP watchdog solve different problems: the first frees memory from a bloated routing table on a schedule, the second reacts to an actual dropped connection. Recommended to enable both.
+
+### System — Device Management
+
+| Action | Description |
+|--------|-------------|
+| **Restart Dashboard** | Restarts only the web app (with a background delay — the button responds before the process restarts) |
+| **Reboot Device** | Reboots the whole device |
+| **Reset All Identity** | Resets all cryptographic keys |
+
+#### Reset All Identity
+
+Deletes all of the gateway's identifiers. Use this before selling or handing off the device.
+
+**What gets deleted:**
+- LXMF keys (bridge and chat)
+- Reticulum identity
+- I2P keys (router + tunnel)
+- Nomadnet identity
+- Chat history and contacts
+
+**What's kept:**
+- MQTT and Reticulum configs
+- Nomadnet pages (.mu files)
+- Scripts
+
+> ⚠️ **Irreversible.** After a reset, the device gets new addresses. Take a Backup beforehand.
+
+> ℹ️ Since v1.4.5, Reset All Identity correctly resets **all** addresses, including LXMF Bridge (previously there was a bug: the bridge identity is stored in `lxmf-tools/lxmfy_data`/`lxmfy_config`, not the old path, so the Bridge address wasn't changing). Update your dashboard to the latest version.
+
+### Chat Settings
+
+| Setting | Description |
+|---------|--------------|
+| Max messages per contact | Maximum messages kept in history per contact |
+| Max files MB | Maximum total size of attachments |
+| Notification sound | New message sound (Default, Double beep, High, Low, Bell, Off) |
+| Volume | Notification volume 0–100% |
+
+**Buttons:**
+- **Save limits** — save the limits
+- **Clean files now** — delete files over the limit
+- **Clear all history** — clear all chat history and files
+
+### Access Control
+
+Protection against unwanted messages to the gateway's addresses. Two independent whitelists — for the LXMF Bridge and for the built-in NOEMA Chat. Both paths are additionally protected against duplicate messages.
+
+#### Bridge Access Control
+
+Restricts who can send messages to the LXMF Bridge address (the one that forwards to MQTT → Home Assistant).
+
+| Field | Description |
+|-------|-------------|
+| **Whitelist toggle** | When on — only messages from listed addresses are accepted, everything else is silently dropped |
+| **Allowed LXMF addresses** | A list of hex addresses (32 characters), add/remove via buttons |
+| **Rate limit** | Max messages per minute from a single sender (default 5) |
+| **Cooldown** | Sender blocked when the limit is exceeded, in seconds (default 60) |
+
+Changes are saved to `/etc/noema/bridge.cfg` (section `[access]`) and **automatically restart** `noema_lxmf_bridge` to apply.
+
+> ⚠️ Don't add the gateway's own address to the whitelist — it's shown in the dashboard header and in the bridge logs at startup (`[NOEMA] Address: ...`). The whitelist should contain **sender** addresses (your phone, trusted contacts), not the recipient's.
+
+#### Chat Access Control
+
+Same principle, but for incoming messages to the dashboard's NOEMA Chat (doesn't affect Bridge/MQTT).
+
+| Field | Description |
+|-------|-------------|
+| **Whitelist toggle** | When on — only messages from listed addresses get saved to chat |
+| **Allowed LXMF addresses** | Separate list from the Bridge whitelist |
+
+Saved to `/etc/noema/bridge.cfg` (section `[chat_access]`), applies **immediately**, no dashboard restart needed.
+
+#### Message deduplication
+
+Works automatically, no separate settings in the dashboard. With multiple TCP interfaces to the same contact (rmap.world, relay nodes, etc.), an LXMF message can arrive more than once over different routes at the same time. Both Bridge and Chat remember each message's unique ID for **1 hour** and silently drop repeats — prevents double-triggering Home Assistant automations and duplicate entries in chat history.
+
+#### How to find your LXMF address to add to the whitelist
+
+- **CrossTalk**: Settings → LXMF Address (bottom of the chat list)
+- **Sideband**: identity icon in the app header
+- **NomadNet**: `!i` command in the console, or in identity settings
+
+### Telegram Notifications
+
+The gateway can send Telegram notifications when it receives incoming messages.
+
+#### Setup
+
+1. Create a bot via [@BotFather](https://t.me/BotFather) → get a **Bot Token**
+2. Find your **Chat ID** via [@userinfobot](https://t.me/userinfobot)
+3. Enter the token and chat_id in the fields → click **Save**
+4. Click **Test** — you should receive a test message
+
+#### Notification sources
+
+| Checkbox | Description |
+|----------|-------------|
+| **LXMF Bridge messages** | Notifications for messages to the LXMF Bridge (bot) address |
+| **Chat messages** | Notifications for messages in the gateway's personal chat (NOEMA Chat) |
+
+### Backup & Restore
+
+#### What's included in a Backup
+
+| Category | Files |
+|----------|-------|
+| **configs** | reticulum.cfg, noema_bridge.cfg (including access/chat_access settings), nomadnet.cfg, i2p tunnels |
+| **identity** | LXMF Bridge identity (`lxmfy_data`/`lxmfy_config`), reticulum identity, i2p router keys, tunnel keys, rns destinations, chat lxmf identity |
+| **pages** | All Nomadnet .mu files |
+| **scripts** | All .py and .sh scripts |
+| **data** | chat_history, chat_contacts, chat_files, monitored_nodes |
+
+#### Creating a backup
+
+Click **DOWNLOAD BACKUP** — downloads a `noema_backup_YYYYMMDD_HHMMSS.zip` archive.
+
+#### Restoring from a backup
+
+1. Click **RESTORE FROM BACKUP**
+2. Select the `.zip` archive
+3. Click **UPLOAD**
+4. Reboot the device
+
+After restoring, all gateway addresses (including LXMF Bridge), chat history, whitelists, pages, and scripts return to their original state.
+
+> ✅ Backup preserves all cryptographic keys, including the LXMF Bridge identity — gateway addresses stay the same after restoring.
+
+> ℹ️ Since v1.4.5, Backup correctly saves and Restore correctly restores the LXMF Bridge identity (previously there was a bug: the backup pointed to a nonexistent old path, so the Bridge address wasn't being restored). Backups made before this fix don't contain the bridge identity — take a new backup after updating.
+
+### Versions
+
+Table of installed and latest component versions:
+
+| Component | Description |
+|-----------|-------------|
+| Python | Interpreter version |
+| RNS | Reticulum Network Stack |
+| LXMF | Messaging protocol |
+| lxmfy | LXMF bot framework |
+| nomadnet | Nomadnet node |
+| paho-mqtt | MQTT client |
+| Flask | Dashboard web framework |
+
+If an update is available — an **UPDATE** button appears. If a component is missing — **INSTALL**. Updates run without SSH.
+
+### Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| LoRa not detected | Quick Commands → PORTS, check the USB cable |
+| MQTT BROKER: ERR | Check the broker IP in Configs, login, password |
+| Service crashed | Logs → pick the service, or `journalctl -u service_name -n 50` |
+| No route to contact | Quick Commands → RESTART RNSD, wait 30–60 sec |
+| Dashboard won't open | `systemctl restart dashboard` |
+| I2P unstable | Normal for the first 5–10 minutes after startup |
+| Forgot the gateway's IP | Check your router's client list, or `ping noema.local` |
+| Telegram not sending | Check the token and chat_id, click Test in settings |
+| No update notification | The gateway checks GitHub every 5 minutes |
+| Whitelist enabled, messages don't get through | Check that the list has your **sender** address, not the gateway's; verify the hex character by character |
+| Memory usage grows over time | Enable Maintenance → nightly rnsd restart, or check `journalctl -u rnsd` for the routing table |
+| TCP interface stuck after an internet outage | Enable Maintenance → TCP watchdog; check manually with `rnstatus`, log: `/var/log/noema_tcp_watchdog.log` |
+| Access Control settings not showing in the UI | Refresh the page (Ctrl+Shift+R), usually a browser cache from an older dashboard version |
+| LXMF Bridge address didn't change after Reset Identity | Update the dashboard to v1.4.5+ — this known bug was fixed |
+| LXMF Bridge address doesn't match the backup after Restore | Make sure the backup was made on v1.4.5+; older backups don't contain the bridge identity |
