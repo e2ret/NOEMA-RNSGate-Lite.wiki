@@ -33,7 +33,10 @@
 | `/ping` | Проверка связи (ответ 🏓 Pong!) |
 | `/status` | Статус MQTT подключения |
 | `/info` | Информация о шлюзе |
+| `/ask <вопрос>` | Спросить локальный AI (офлайн, без интернета) — требует настройки `[llm]` в bridge.cfg, см. [[System]] |
 | `/help` | Список команд |
+
+Всё остальное (сообщения без `/`) передаётся в MQTT → Home Assistant как есть.
 
 #### NOEMA Chat
 
@@ -56,6 +59,8 @@
 ## English
 
 # Addresses — Gateway Addresses
+
+<img width="800" alt="Addresses" src="https://github.com/user-attachments/assets/91ce3460-0d31-4058-8993-f233f092e309" />
 
 The **ADDRESSES** tab — all gateway addresses in one place with copy buttons.
 
@@ -82,7 +87,10 @@ Built-in bot commands:
 | `/ping` | Connectivity check (replies 🏓 Pong!) |
 | `/status` | MQTT connection status |
 | `/info` | Gateway info |
+| `/ask <question>` | Ask the local AI (offline, no internet) — requires `[llm]` config in bridge.cfg, see [[System]] |
 | `/help` | List of commands |
+
+Anything else (messages without `/`) gets forwarded to MQTT → Home Assistant as-is.
 
 #### NOEMA Chat
 
