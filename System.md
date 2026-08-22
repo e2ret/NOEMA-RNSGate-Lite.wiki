@@ -144,6 +144,45 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 - **Sideband**: значок identity в шапке приложения
 - **NomadNet**: команда `!i` в консоли, или в настройках identity
 
+### Local AI — Локальный AI в LXMF Bridge
+
+LXMF Bridge может отвечать на вопросы через локальную LLM (llama.cpp или Ollama-совместимый сервер) прямо в чате — полностью офлайн, без обращения к интернету.
+
+#### Настройка
+
+Добавьте секцию `[llm]` в `/etc/noema/bridge.cfg`:
+
+```ini
+[llm]
+enabled = 1
+url = http://ВАШ_LLM_СЕРВЕР:8090/completion
+max_tokens = 256
+timeout = 60
+system_prompt = You are a helpful assistant reachable over a Reticulum mesh. Keep answers short.
+```
+
+| Параметр | Описание |
+|----------|----------|
+| `enabled` | `1` включает команду `/ask`, по умолчанию `0` (выключено) |
+| `url` | Адрес `/completion`-эндпоинта вашего llama.cpp сервера (`llama-server`) |
+| `max_tokens` | Максимальная длина ответа модели |
+| `timeout` | Таймаут ожидания ответа, в секундах |
+| `system_prompt` | Системный промпт, задаёт поведение модели |
+
+После правки конфига перезапустите bridge:
+
+```bash
+systemctl restart noema_lxmf_bridge
+```
+
+#### Использование
+
+Отправьте `/ask <вопрос>` на адрес LXMF Bridge из любого LXMF-клиента (Sideband, CrossTalk). Бот сразу ответит "🤖 Thinking…", а через несколько секунд пришлёт ответ модели отдельным сообщением с заголовком "AI".
+
+Запрос к модели выполняется в отдельном потоке — не блокирует обработку остальных LXMF-сообщений во время генерации ответа.
+
+> ℹ️ Требует уже запущенный и доступный по сети LLM-сервер (llama.cpp/llama-server с OpenAI-совместимым `/completion` API). Шлюз сам модель не запускает и не хранит.
+
 ### Telegram Notifications — Уведомления в Telegram
 
 Шлюз может отправлять уведомления в Telegram при получении входящих сообщений.
@@ -168,7 +207,7 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 
 | Категория | Файлы |
 |-----------|-------|
-| **configs** | reticulum.cfg, noema_bridge.cfg (включая access/chat_access настройки), nomadnet.cfg, i2p tunnels |
+| **configs** | reticulum.cfg, noema_bridge.cfg (включая access/chat_access/llm настройки), nomadnet.cfg, i2p tunnels |
 | **identity** | LXMF Bridge identity (`lxmfy_data`/`lxmfy_config`), reticulum identity, i2p router keys, tunnel keys, rns destinations, chat lxmf identity |
 | **pages** | Все .mu файлы Nomadnet |
 | **scripts** | Все .py и .sh скрипты |
@@ -226,12 +265,15 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 | Настройки Access Control не отображаются в интерфейсе | Обновите страницу (Ctrl+Shift+R), это обычно кэш браузера от старой версии дашборда |
 | После Reset Identity адрес LXMF Bridge не изменился | Обновите дашборд до v1.4.5+ — известный баг был исправлен |
 | После Restore адрес LXMF Bridge не совпадает с бэкапом | Убедитесь что бэкап сделан на v1.4.5+; старые бэкапы не содержат identity моста |
+| `/ask` не отвечает / ошибка LLM | Проверьте что `enabled=1` в `[llm]`, LLM-сервер доступен по указанному `url`: `curl URL_СЕРВЕРА/health` |
 
 ---
 
 ## English
 
 # System — System and Maintenance
+
+<img width="800" alt="System" src="https://github.com/user-attachments/assets/bdcf9b92-9e19-4f5f-917c-0783d025ef58" />
 
 The **SYSTEM** tab contains maintenance tools, component updates, access control, and backup management.
 
@@ -369,6 +411,45 @@ Works automatically, no separate settings in the dashboard. With multiple TCP in
 - **Sideband**: identity icon in the app header
 - **NomadNet**: `!i` command in the console, or in identity settings
 
+### Local AI — Local AI in the LXMF Bridge
+
+The LXMF Bridge can answer questions using a local LLM (llama.cpp or an Ollama-compatible server) right in the chat — fully offline, no internet required.
+
+#### Setup
+
+Add a `[llm]` section to `/etc/noema/bridge.cfg`:
+
+```ini
+[llm]
+enabled = 1
+url = http://YOUR_LLM_SERVER:8090/completion
+max_tokens = 256
+timeout = 60
+system_prompt = You are a helpful assistant reachable over a Reticulum mesh. Keep answers short.
+```
+
+| Parameter | Description |
+|-----------|--------------|
+| `enabled` | `1` enables the `/ask` command, defaults to `0` (off) |
+| `url` | Your llama.cpp server's (`llama-server`) `/completion` endpoint address |
+| `max_tokens` | Maximum length of the model's reply |
+| `timeout` | Reply wait timeout, in seconds |
+| `system_prompt` | System prompt that shapes the model's behavior |
+
+After editing the config, restart the bridge:
+
+```bash
+systemctl restart noema_lxmf_bridge
+```
+
+#### Usage
+
+Send `/ask <question>` to the LXMF Bridge address from any LXMF client (Sideband, CrossTalk). The bot immediately replies "🤖 Thinking…", then sends the model's answer as a separate message titled "AI" a few seconds later.
+
+The query to the model runs in a separate thread — it doesn't block processing of other LXMF messages while the answer is being generated.
+
+> ℹ️ Requires an LLM server (llama.cpp/llama-server with an OpenAI-compatible `/completion` API) already running and reachable on the network. The gateway itself doesn't run or store the model.
+
 ### Telegram Notifications
 
 The gateway can send Telegram notifications when it receives incoming messages.
@@ -393,7 +474,7 @@ The gateway can send Telegram notifications when it receives incoming messages.
 
 | Category | Files |
 |----------|-------|
-| **configs** | reticulum.cfg, noema_bridge.cfg (including access/chat_access settings), nomadnet.cfg, i2p tunnels |
+| **configs** | reticulum.cfg, noema_bridge.cfg (including access/chat_access/llm settings), nomadnet.cfg, i2p tunnels |
 | **identity** | LXMF Bridge identity (`lxmfy_data`/`lxmfy_config`), reticulum identity, i2p router keys, tunnel keys, rns destinations, chat lxmf identity |
 | **pages** | All Nomadnet .mu files |
 | **scripts** | All .py and .sh scripts |
@@ -451,3 +532,4 @@ If an update is available — an **UPDATE** button appears. If a component is mi
 | Access Control settings not showing in the UI | Refresh the page (Ctrl+Shift+R), usually a browser cache from an older dashboard version |
 | LXMF Bridge address didn't change after Reset Identity | Update the dashboard to v1.4.5+ — this known bug was fixed |
 | LXMF Bridge address doesn't match the backup after Restore | Make sure the backup was made on v1.4.5+; older backups don't contain the bridge identity |
+| `/ask` doesn't respond / LLM error | Check that `enabled=1` under `[llm]`, and the LLM server is reachable at the configured `url`: `curl SERVER_URL/health` |
