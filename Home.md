@@ -6,7 +6,7 @@
 
 # NOEMA RNSGate Lite — Документация
 
-![NOEMA RNSGate Lite](https://img3.teletype.in/files/6e/97/6e97ea8b-5179-4012-a61a-136689de9c1c.png)
+<img width="300" alt="NOEMA RNSGate Lite" src="https://github.com/user-attachments/assets/0f2329a0-5481-416f-90ee-b7ec26bc5267" />
 
 NOEMA RNSGate Lite — компактный шлюз, объединяющий децентрализованные технологии связи в одном устройстве с удобным веб-интерфейсом управления.
 
