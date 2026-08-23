@@ -14,6 +14,14 @@ Nomadnet — децентрализованная информационная �
 5f3d0144348220d7da85331e1e512cfe:/page/index.mu
 ```
 
+### Имя узла
+
+Каждый узел Nomadnet может иметь отображаемое имя — оно видно другим узлам сети в потоке анонсов, вместо голого hex-адреса. Если у вас несколько шлюзов (например, дома и на даче), задайте каждому своё имя, чтобы отличать их друг от друга.
+
+Настраивается прямо в этой вкладке: поле **Имя узла** над списком страниц. Введите название → нажмите **Save** → служба nomadnet перезапустится и объявит новое имя в сети.
+
+При установке (`install.sh`) имя узла также запрашивается — по умолчанию подставляется `NOEMA RNSGate (hostname)`, где hostname берётся с самого устройства, чтобы разные шлюзы не совпадали по имени даже без ручной настройки.
+
 ### PAGES — Редактор страниц
 
 Шлюз автоматически публикует страницу-визитку. Адрес доступен во вкладке [[Addresses]] → Nomadnet Node.
@@ -100,11 +108,21 @@ IRC-подобный чат, доступный всем пользовател�
 
 # Nomadnet — Pages and scripts
 
+<img width="800" alt="Nomadnet" src="https://github.com/user-attachments/assets/6e791483-7c96-4e8e-9c9f-22d07e6b8bb7" />
+
 Nomadnet is a decentralized information network built on top of Reticulum. Think of it as the web without servers or DNS. Pages are written in **Micron** markup and addressed by the node's hash:
 
 ```
 5f3d0144348220d7da85331e1e512cfe:/page/index.mu
 ```
+
+### Node name
+
+Every Nomadnet node can have a display name — visible to other nodes on the network in the announce stream, instead of a bare hex address. If you run several gateways (say, one at home and one at a cabin), give each a distinct name so you can tell them apart.
+
+Set it right in this tab: the **Node name** field above the page list. Enter a name → click **Save** → the nomadnet service restarts and announces the new name on the network.
+
+During installation (`install.sh`), a node name is also requested — it defaults to `NOEMA RNSGate (hostname)`, where the hostname comes from the device itself, so different gateways won't end up with the same name even without manual configuration.
 
 ### PAGES — Page editor
 
