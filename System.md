@@ -49,6 +49,8 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 
 Это то же самое, что делает кнопка Update NOEMA в дашборде — приводит локальную копию к актуальному состоянию репозитория и перезапускает основные сервисы.
 
+> ⚠️ **Не редактируйте файлы проекта вручную через SSH** (`install.sh`, `app.py`, `index.html` и т.д.) — такие правки git не отслеживает как коммит, и при следующем автообновлении получите ошибку `Your local changes... would be overwritten by merge`, а обновление прервётся. Если что-то поправили вручную для теста — либо откатите (`git checkout -- имя_файла`), либо примите что при следующем обновлении это будет перезаписано командой выше.
+
 ### Maintenance — Обслуживание
 
 | Настройка | Описание |
@@ -266,6 +268,7 @@ systemctl restart noema_lxmf_bridge
 | После Reset Identity адрес LXMF Bridge не изменился | Обновите дашборд до v1.4.5+ — известный баг был исправлен |
 | После Restore адрес LXMF Bridge не совпадает с бэкапом | Убедитесь что бэкап сделан на v1.4.5+; старые бэкапы не содержат identity моста |
 | `/ask` не отвечает / ошибка LLM | Проверьте что `enabled=1` в `[llm]`, LLM-сервер доступен по указанному `url`: `curl URL_СЕРВЕРА/health` |
+| Обновление прервалось с ошибкой `local changes would be overwritten by merge` | Файл на устройстве был отредактирован вручную через SSH и не совпадает с репозиторием. Решение: `cd /root/NOEMA-RNSGate-Lite && git fetch origin && git reset --hard origin/main`, затем `systemctl restart dashboard noema_lxmf_bridge rnsd`. Ручные правки будут потеряны — если они важны, сохраните их отдельно перед сбросом |
 
 ---
 
@@ -315,6 +318,8 @@ systemctl restart dashboard noema_lxmf_bridge rnsd
 ```
 
 This is exactly what the Update NOEMA button does in the dashboard — brings the local copy in line with the repository and restarts the core services.
+
+> ⚠️ **Don't edit project files manually over SSH** (`install.sh`, `app.py`, `index.html`, etc.) — git doesn't track such edits as a commit, and the next auto-update will fail with `Your local changes... would be overwritten by merge`, aborting the update. If you edited something manually for testing, either revert it (`git checkout -- filename`) or accept that it'll be overwritten by the command above on the next update.
 
 ### Maintenance
 
@@ -533,3 +538,4 @@ If an update is available — an **UPDATE** button appears. If a component is mi
 | LXMF Bridge address didn't change after Reset Identity | Update the dashboard to v1.4.5+ — this known bug was fixed |
 | LXMF Bridge address doesn't match the backup after Restore | Make sure the backup was made on v1.4.5+; older backups don't contain the bridge identity |
 | `/ask` doesn't respond / LLM error | Check that `enabled=1` under `[llm]`, and the LLM server is reachable at the configured `url`: `curl SERVER_URL/health` |
+| Update fails with `local changes would be overwritten by merge` | A file on the device was edited manually over SSH and no longer matches the repository. Fix: `cd /root/NOEMA-RNSGate-Lite && git fetch origin && git reset --hard origin/main`, then `systemctl restart dashboard noema_lxmf_bridge rnsd`. Manual edits will be lost — save them elsewhere first if they matter |
