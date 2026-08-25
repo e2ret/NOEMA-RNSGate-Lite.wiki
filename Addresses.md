@@ -6,7 +6,7 @@
 
 # Addresses — Адреса шлюза
 
-<img width="800" alt="Addresses" src="https://github.com/user-attachments/assets/91ce3460-0d31-4058-8993-f233f092e309" />
+<img width="800" alt="Addresses" src="https://github.com/user-attachments/assets/b1a64165-c43e-4728-9958-5ed091bf67e2" />
 
 Вкладка **ADDRESSES** — все адреса шлюза в одном месте с кнопками копирования.
 
@@ -59,8 +59,6 @@
 ## English
 
 # Addresses — Gateway Addresses
-
-<img width="800" alt="Addresses" src="https://github.com/user-attachments/assets/91ce3460-0d31-4058-8993-f233f092e309" />
 
 The **ADDRESSES** tab — all gateway addresses in one place with copy buttons.
 
