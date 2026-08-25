@@ -48,6 +48,26 @@ Nomadnet — децентрализованная информационная �
 >[ссылка на страницу]
 ```
 
+#### Исполняемые страницы (.mu-скрипты)
+
+Некоторые `.mu`-файлы — не статичный текст, а **исполняемые Python-скрипты**, которые генерируют Micron-разметку на лету (например `nomadnet.mu` из встроенного IRC-чата ChatRoom). Nomadnet определяет такой файл по правам на выполнение (`chmod +x`) — если бит `x` снят, файл отдаётся клиенту как сырой текст вместо того чтобы выполниться, и вместо страницы виден исходный код скрипта.
+
+Если редактируете такой файл **через дашборд** (эта вкладка) — права обычно сохраняются автоматически. Но если правите файл **вручную через SSH/SFTP** — обязательно выставьте исполняемый бит заново после сохранения:
+
+```bash
+chmod +x ~/.nomadnetwork/storage/pages/nomadnet.mu
+```
+
+Проверить права всех страниц:
+
+```bash
+ls -la ~/.nomadnetwork/storage/pages/*.mu
+```
+
+Исполняемые скрипты должны показывать `-rwxr-xr-x`, а не `-rw-r--r--`.
+
+> ⚠️ Если после правки страница вдруг показывает сырой Python-код вместо чата/интерфейса — в 99% случаев причина именно в слетевшем `chmod +x`.
+
 ### SCRIPTS — Автоматизация
 
 Python-скрипты хранятся в `/root/NOEMA-RNSGate-Lite/scripts/` и управляются из вкладки.
@@ -149,6 +169,26 @@ A built-in visual Micron markup editor is available right in the tab.
 `l`List
 >[link to a page]
 ```
+
+#### Executable pages (.mu scripts)
+
+Some `.mu` files aren't static text — they're **executable Python scripts** that generate Micron markup on the fly (for example `nomadnet.mu` from the built-in ChatRoom IRC chat). Nomadnet tells these apart by their execute permission (`chmod +x`) — if the `x` bit is missing, the client is served the raw file content instead of the script's output, so you see the source code instead of the page.
+
+If you edit such a file **through the dashboard** (this tab), permissions are usually preserved automatically. But if you edit the file **manually over SSH/SFTP**, make sure to reapply the execute bit after saving:
+
+```bash
+chmod +x ~/.nomadnetwork/storage/pages/nomadnet.mu
+```
+
+Check permissions for all pages:
+
+```bash
+ls -la ~/.nomadnetwork/storage/pages/*.mu
+```
+
+Executable scripts should show `-rwxr-xr-x`, not `-rw-r--r--`.
+
+> ⚠️ If a page suddenly shows raw Python code instead of a chat/interface after editing, 99% of the time the cause is a lost `chmod +x`.
 
 ### SCRIPTS — Automation
 
