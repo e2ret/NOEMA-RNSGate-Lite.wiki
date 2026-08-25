@@ -6,7 +6,7 @@
 
 # System — Система и обслуживание
 
-<img width="800" alt="System" src="https://github.com/user-attachments/assets/bdcf9b92-9e19-4f5f-917c-0783d025ef58" />
+<img width="800" alt="System" src="https://github.com/user-attachments/assets/7dc27c22-f10a-41bb-932f-ec9ee73162d9" />
 
 Вкладка **SYSTEM** содержит инструменты обслуживания, обновления компонентов, контроля доступа и управления резервными копиями.
 
