@@ -6,7 +6,8 @@
 
 # I2P — Анонимная сеть
 
-<img width="800" alt="I2P" src="https://github.com/user-attachments/assets/e9701d7b-dc52-489f-a688-d88060b757de" />
+<img width="800" alt="i2p" src="https://github.com/user-attachments/assets/f3cb2efa-e1ef-44ba-9fef-214ede34cc68" />
+
 
 I2P (Invisible Internet Project) — анонимная оверлейная сеть. Трафик проходит через несколько зашифрованных слоёв и промежуточных узлов, скрывая источник и получателя.
 
