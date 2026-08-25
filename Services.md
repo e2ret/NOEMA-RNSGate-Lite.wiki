@@ -6,7 +6,7 @@
 
 # Services — Управление сервисами
 
-<img width="800" alt="Services" src="https://github.com/user-attachments/assets/0121909c-914b-495b-ad66-a3a5c46f4ee5" />
+<img width="800" alt="RNode" src="https://github.com/user-attachments/assets/d9f635bc-c800-42a8-9928-1dab76da3bc1" />
 
 Вкладка **SERVICES** — главная панель управления. Показывает состояние всех сервисов шлюза в реальном времени.
 
