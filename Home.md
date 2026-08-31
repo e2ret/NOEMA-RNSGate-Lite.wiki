@@ -1,57 +1,6 @@
-[🇷🇺 Русский](#русский) | [🇬🇧 English](#english)
-
----
-
-## Русский
-
-# NOEMA RNSGate Lite — Документация
-
-<img width="300" alt="NOEMA RNSGate Lite" src="https://github.com/user-attachments/assets/0f2329a0-5481-416f-90ee-b7ec26bc5267" />
-
-NOEMA RNSGate Lite — компактный шлюз, объединяющий децентрализованные технологии связи в одном устройстве с удобным веб-интерфейсом управления.
-
-### Навигация
-
-| Страница | Описание |
-|----------|----------|
-| [[Services]] | Управление сервисами |
-| [[Configs]] | Редактор конфигурационных файлов |
-| [[Addresses]] | Все адреса шлюза |
-| [[Monitor]] | Мониторинг LXMF и интерфейсов |
-| [[RNode]] | Телеметрия LoRa |
-| [[I2P]] | Анонимная сеть |
-| [[Nomadnet]] | Страницы и скрипты |
-| [[Chat]] | Встроенный P2P чат |
-| [[Logs]] | Журналы сервисов |
-| [[System]] | Резервное копирование, обновления, сброс |
-
-### Home Assistant интеграция
-
-Для мониторинга шлюза прямо из Home Assistant доступна отдельная интеграция с Lovelace карточкой:
-
-**[→ NOEMA RNSGate HA Integration](https://github.com/e2ret/NOEMA-RNSGate-HA)**
-
-Что даёт интеграция:
-
-- Метрики CPU, RAM, диск, температура в HA
-- Статус всех сервисов шлюза
-- Кнопки перезапуска сервисов
-- Адреса LXMF Bridge, I2P, Nomadnet как сенсоры
-- Автоматическая Lovelace карточка
-
-### Важно
-
-> ⚠️ Устройство предназначено для технически подготовленных пользователей. Необходимо понимание основ: Linux, TCP/IP, MQTT, базовое администрирование. Проект распространяется как есть, без гарантий работоспособности.
-
-### Обсуждение
-
-[→ Telegram канал](https://t.me/reticulum_belgorod/70)
-
----
-
-## English
-
 # NOEMA RNSGate Lite — Documentation
+
+[![Translate](https://img.shields.io/badge/Translate-To_Your_Language-red)](https://translate.google.com/translate?sl=auto&u=https://github.com/e2ret/NOEMA-RNSGate-Lite)
 
 NOEMA RNSGate Lite is a compact gateway that combines decentralized communication technologies in a single device with an easy-to-use web management interface.
 
